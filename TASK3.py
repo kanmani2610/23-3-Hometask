@@ -7,20 +7,16 @@ from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.preprocessing import PolynomialFeatures
 
 # ---------------- LOAD DATA ----------------
-df = pd.read_csv("auto-mpg.csv")   # change filename if needed
+df = pd.read_csv("auto-mpg.csv")
 
-# ---------------- EXPLORE DATA ----------------
-print("First 5 rows:\n", df.head())
+# ---------------- CLEAN DATA ----------------
+# Replace '?' with NaN
+df['horsepower'] = df['horsepower'].replace('?', pd.NA)
 
-print("\nDataset Info:\n")
-print(df.info())
+# Convert to numeric
+df['horsepower'] = pd.to_numeric(df['horsepower'])
 
-print("\nStatistical Summary:\n", df.describe())
-
-# Check missing values
-print("\nMissing Values:\n", df.isnull().sum())
-
-# ---------------- HANDLE MISSING VALUES ----------------
+# Fill missing values
 df = df.fillna(df.mean(numeric_only=True))
 
 # ---------------- SELECT FEATURES & TARGET ----------------
@@ -52,13 +48,10 @@ print("\nModel Evaluation:")
 print("Mean Squared Error (MSE):", mse)
 print("R2 Score:", r2)
 
-# ---------------- INTERPRETATION ----------------
-print("\nNumber of Features after Polynomial Expansion:", X_train_poly.shape[1])
-
 # ---------------- VISUALIZATION ----------------
 plt.figure()
 plt.scatter(y_test, y_pred)
 plt.xlabel("Actual MPG")
 plt.ylabel("Predicted MPG")
-plt.title("Actual vs Predicted MPG (Polynomial Regression)")
+plt.title("Actual vs Predicted MPG")
 plt.show()
