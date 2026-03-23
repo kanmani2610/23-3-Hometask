@@ -8,6 +8,9 @@ from sklearn.metrics import mean_squared_error, r2_score
 # ---------------- LOAD DATA ----------------
 df = pd.read_csv("Life Expectancy Data.csv")
 
+# ✅ FIX: REMOVE EXTRA SPACES FROM COLUMN NAMES
+df.columns = df.columns.str.strip()
+
 # ---------------- EXPLORE DATA ----------------
 print("First 5 rows:\n", df.head())
 print("\nDataset Info:\n")
