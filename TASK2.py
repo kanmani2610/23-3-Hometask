@@ -1,13 +1,12 @@
 # ---------------- IMPORT LIBRARIES ----------------
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, r2_score
 
 # ---------------- LOAD DATA ----------------
-df = pd.read_csv("boston.csv")   # change filename if needed
+df = pd.read_csv("boston.csv")
 
 # ---------------- EXPLORE DATA ----------------
 print("First 5 rows:\n", df.head())
@@ -23,11 +22,8 @@ print("\nMissing Values:\n", df.isnull().sum())
 # ---------------- HANDLE MISSING VALUES ----------------
 df = df.fillna(df.mean(numeric_only=True))
 
-# ---------------- CORRELATION HEATMAP ----------------
-plt.figure()
-sns.heatmap(df.corr(), annot=True, cmap="coolwarm")
-plt.title("Correlation Heatmap")
-plt.show()
+# ---------------- SIMPLE CORRELATION PRINT ----------------
+print("\nCorrelation Matrix:\n", df.corr())
 
 # ---------------- SELECT FEATURES & TARGET ----------------
 X = df[['RM', 'LSTAT', 'PTRATIO', 'INDUS', 'NOX', 'AGE']]
